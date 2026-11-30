@@ -38,3 +38,11 @@ public class Usesprovider
         
     }
 }
+
+//dependency injection(Good practice)
+
+public interface Iserver
+{
+    int Myservice(decimal input){}
+}
+ 
