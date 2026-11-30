@@ -4,8 +4,16 @@ public sealed class Singleton
 {
     //class prop
     private static readonly Lazy<Singleton> _singleton= new (() => new Singleton());
+     //getter for the singleton 
+     public static Singleton Singleton
+    {
+        get
+        {
+            return _singleton.Value;
+        }
+    }
     //bathroom key 
-    private static List<string> _logs; 
+    private static readonly List<string> _logs=new(); 
     private static readonly object _bathroomkey;
     
      //singleton constructor 
