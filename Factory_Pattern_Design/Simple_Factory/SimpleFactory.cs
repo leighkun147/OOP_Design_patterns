@@ -32,6 +32,13 @@ public class EmailNotification:INotifier
         System.Console.WriteLine("Email notification");
     }
 }
+public class FacebookNotification: INotifier
+{
+  public void Notify()
+    {
+        System.Console.WriteLine("facebook notification");
+    }   
+}
 
 //enum of the options 
 
@@ -54,6 +61,7 @@ public class NotificationChannelFactory
     NotificationMethod.PhoneNotification => new PhoneNotification(),
     NotificationMethod.SMSNotification   => new SMSNotification(),
     NotificationMethod.EmailNotification => new EmailNotification(),
+    NotificationMethod.FacebookNotification => new  FacebookNotification(),
     _ => throw new NotSupportedException($"We don't support {method} now buddy.")
 };
     }
@@ -69,3 +77,11 @@ public class Program
 
     }
 }
+
+
+//this satisfies OCP because if we need to add a new notification method 
+
+//1, add a new notification method on the enum list 
+//2, new class of tht notification method
+//3, in the notification factory class add anew case block accordingly 
+//3, DONE 
