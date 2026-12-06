@@ -19,6 +19,7 @@ public abstract class ExportReport
 }
 
 //concrete factories 
+//they will use the concrete products 
 
 //factory 1 
 public class  PDFexport : ExportReport
@@ -32,6 +33,10 @@ public class  PDFexport : ExportReport
 //factory 2 
 public class  HTMLexport : ExportReport
 {
+
+    //instanciate header class 
+    //instanciate footer and body classes 
+    private string header = new Header.value
     public override void Export()
     {
        System.Console.WriteLine("HTML report exported");;
