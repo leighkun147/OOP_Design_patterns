@@ -2,13 +2,15 @@ namespace abstractfactoryexample;
 
 public interface IHeader
 {
-    void SetHeader(string? content="");
+    string Render();
 }
+
 public interface IBody
 {
-    void SetBody(string? content="");
+    string Render();
 }
+
 public interface IFooter
 {
-    void SetFooter(string? content="");
+    string Render();
 }

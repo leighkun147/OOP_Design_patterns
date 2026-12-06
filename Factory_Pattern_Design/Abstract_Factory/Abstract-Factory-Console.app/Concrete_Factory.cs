@@ -1,41 +1,22 @@
 namespace abstractfactoryexample;
- 
- //factory 1 
- //here is where we have an instance of the concrete products.
-public class  PDFexport : ExportReport
-{ 
-    //prepares the header+footer+body in private 
 
-    public override IHeader CreateHeader(string content) => new Header(content);
-    public override IBody CreateBody(string content) => new Body(content);
-    public override IFooter CreateFooter(string content) => new Footer(content);
-    public override void Export()
-    {
-       System.Console.WriteLine("pdf report exported");;
-    }
+public sealed class PdfReportFactory : IReportFactory
+{
+    public IHeader CreateHeader(string content) => new PdfHeader(content);
+    public IBody CreateBody(string content) => new PdfBody(content);
+    public IFooter CreateFooter(string content) => new PdfFooter(content);
 }
 
-//factory 2 
-public class  HTMLexport : ExportReport
+public sealed class HtmlReportFactory : IReportFactory
 {
-    public override IHeader CreateHeader(string content) => new Header(content);
-    public override IBody CreateBody(string content) => new Body(content);
-    public override IFooter CreateFooter(string content) => new Footer(content);
-
-    public override void Export()
-    {
-       System.Console.WriteLine("HTML report exported");;
-    }
+    public IHeader CreateHeader(string content) => new HtmlHeader(content);
+    public IBody CreateBody(string content) => new HtmlBody(content);
+    public IFooter CreateFooter(string content) => new HtmlFooter(content);
 }
-public class  DOCXexport : ExportReport
+
+public sealed class DocxReportFactory : IReportFactory
 {
-
-    public override IHeader CreateHeader(string content) => new Header(content);
-    public override IBody CreateBody(string content) => new Body(content);
-    public override IFooter CreateFooter(string content) => new Footer(content);
-
-    public override void Export()
-    {
-       System.Console.WriteLine("DOCX report exported");;
-    }
+    public IHeader CreateHeader(string content) => new DocxHeader(content);
+    public IBody CreateBody(string content) => new DocxBody(content);
+    public IFooter CreateFooter(string content) => new DocxFooter(content);
 }

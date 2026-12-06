@@ -1,38 +1,46 @@
 namespace abstractfactoryexample;
 
-public class Footer : IFooter
+public sealed class PdfHeader(string content) : IHeader
 {
-    private  string? _footer;
-    public Footer(string? content="")
-    {
-        _footer=content;
-    } 
-      public void SetFooter(string? content="")
-    {
-        _footer=content;
-    } 
+    public string Render() => $"PDF header: {content}";
 }
-public class Header : IHeader
+
+public sealed class PdfBody(string content) : IBody
 {
-    private  string? _header;
-     public  Header(string? content="")
-    {
-        _header=content;
-    } 
-      public void SetHeader(string? content="")
-    {
-        _header=content;
-    } 
+    public string Render() => $"PDF body: {content}";
 }
-public class Body : IBody
+
+public sealed class PdfFooter(string content) : IFooter
 {
-    private  string? _body;
-    public Body(string? content="")
-    {
-        _body=content;
-    } 
-      public void SetBody(string? content="")
-    {
-        _body=content;
-    } 
+    public string Render() => $"PDF footer: {content}";
+}
+
+public sealed class HtmlHeader(string content) : IHeader
+{
+    public string Render() => $"<header>{content}</header>";
+}
+
+public sealed class HtmlBody(string content) : IBody
+{
+    public string Render() => $"<main>{content}</main>";
+}
+
+public sealed class HtmlFooter(string content) : IFooter
+{
+    public string Render() => $"<footer>{content}</footer>";
+}
+
+public sealed class DocxHeader(string content) : IHeader
+{
+    public string Render() => $"DOCX heading: {content}";
+}
+
+public sealed class DocxBody(string content) : IBody
+{
+    public string Render() => $"DOCX paragraph: {content}";
+}
+
+public sealed class DocxFooter(string content) : IFooter
+{
+    public string Render() => $"DOCX footer: {content}";
 }
