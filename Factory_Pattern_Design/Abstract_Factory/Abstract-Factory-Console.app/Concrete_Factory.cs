@@ -6,9 +6,9 @@ public class  PDFexport : ExportReport
 { 
     //prepares the header+footer+body in private 
 
-    public override Header CreateHeader(string content) => new Header(content);
-    public override Body CreateBody(string content) => new Body(content);
-    public override Footer CreateFooter(string content) => new Footer(content);
+    public override IHeader CreateHeader(string content) => new Header(content);
+    public override IBody CreateBody(string content) => new Body(content);
+    public override IFooter CreateFooter(string content) => new Footer(content);
     public override void Export()
     {
        System.Console.WriteLine("pdf report exported");;
@@ -18,9 +18,9 @@ public class  PDFexport : ExportReport
 //factory 2 
 public class  HTMLexport : ExportReport
 {
-    public override Header CreateHeader(string content) => new Header(content);
-    public override Body CreateBody(string content) => new Body(content);
-    public override Footer CreateFooter(string content) => new Footer(content);
+    public override IHeader CreateHeader(string content) => new Header(content);
+    public override IBody CreateBody(string content) => new Body(content);
+    public override IFooter CreateFooter(string content) => new Footer(content);
 
     public override void Export()
     {
@@ -30,9 +30,9 @@ public class  HTMLexport : ExportReport
 public class  DOCXexport : ExportReport
 {
 
-    public override Header CreateHeader(string content) => new Header(content);
-    public override Body CreateBody(string content) => new Body(content);
-    public override Footer CreateFooter(string content) => new Footer(content);
+    public override IHeader CreateHeader(string content) => new Header(content);
+    public override IBody CreateBody(string content) => new Body(content);
+    public override IFooter CreateFooter(string content) => new Footer(content);
 
     public override void Export()
     {

@@ -1,14 +1,14 @@
 namespace abstractfactoryexample;
 
-public interface Iheader
+public interface IHeader
 {
     void SetHeader(string? content="");
 }
-public interface Ibody
+public interface IBody
 {
     void SetBody(string? content="");
 }
-public interface Ifooter
+public interface IFooter
 {
     void SetFooter(string? content="");
 }

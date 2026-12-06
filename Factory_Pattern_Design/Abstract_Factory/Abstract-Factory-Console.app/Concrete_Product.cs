@@ -1,6 +1,6 @@
 namespace abstractfactoryexample;
 
-public class Footer : Ifooter
+public class Footer : IFooter
 {
     private  string? _footer;
     public Footer(string? content="")
@@ -12,7 +12,7 @@ public class Footer : Ifooter
         _footer=content;
     } 
 }
-public class Header : Iheader
+public class Header : IHeader
 {
     private  string? _header;
      public  Header(string? content="")
@@ -24,7 +24,7 @@ public class Header : Iheader
         _header=content;
     } 
 }
-public class Body : Ibody
+public class Body : IBody
 {
     private  string? _body;
     public Body(string? content="")
