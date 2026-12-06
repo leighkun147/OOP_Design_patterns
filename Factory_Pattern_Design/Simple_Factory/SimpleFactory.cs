@@ -4,6 +4,8 @@
 
 
 //interface that the classes  will implement 
+using System.Collections;
+
 public interface INotifier
 {
     void Notify();
@@ -23,7 +25,7 @@ public class SMSNotification:INotifier
         System.Console.WriteLine("SMSNotification");
     }
 }
-public class EmailNotification : INotifier()
+public class EmailNotification:INotifier
 {
     public void Notify()
     {
@@ -37,7 +39,8 @@ public enum NotificationMethod
 {
     PhoneNotification, 
     EmailNotification, 
-    SMSNotification
+    SMSNotification, 
+    FacebookNotification
 }
 
 //factory class 
@@ -45,4 +48,24 @@ public class NotificationChannelFactory
 {
     //creats an object of one of the three classes based on an input 
     //using  switch/case 
+    //a static  and its value is instanced here 
+    public static INotifier Create(NotificationMethod method) => method switch
+{
+    NotificationMethod.PhoneNotification => new PhoneNotification(),
+    NotificationMethod.SMSNotification   => new SMSNotification(),
+    NotificationMethod.EmailNotification => new EmailNotification(),
+    _ => throw new NotSupportedException($"We don't support {method} now buddy.")
+};
+    }
+
+//client program 
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        //test the factory 
+        var notifier= NotificationChannelFactory.Create(NotificationMethod.FacebookNotification);
+         notifier.Notify();
+
+    }
 }
